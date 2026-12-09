@@ -1,0 +1,864 @@
+:root {
+  --bg-primary: #070b14;
+  --bg-secondary: #0f172a;
+  --surface-glass: rgba(15, 23, 42, 0.84);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --cyan: #00f0ff;
+  --purple: #a855f7;
+  --magenta: #ff2e93;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --blue: #38bdf8;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  background: radial-gradient(circle at 50% 35%, #111c33 0%, var(--bg-primary) 72%);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Top Status Bar */
+#status-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 10;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.1s ease;
+}
+
+.conn-pill:active {
+  transform: scale(0.96);
+}
+
+.mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(7, 11, 20, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+  flex-shrink: 0;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mode-btn.active {
+  color: #f8fafc;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.28), rgba(168, 85, 247, 0.34));
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35), inset 0 0 0 1px rgba(0, 240, 255, 0.45);
+}
+
+#app.mode-keyboard .sensitivity-row {
+  display: none;
+}
+
+.conn-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.conn-dot.connected {
+  background-color: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+}
+
+.conn-dot.disconnected {
+  background-color: var(--red);
+  box-shadow: 0 0 10px var(--red);
+}
+
+.action-badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--blue);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  transition: transform 0.12s ease, color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 136px;
+}
+
+.action-badge.pulse {
+  transform: scale(1.06);
+}
+
+.action-badge.cyan {
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.14);
+  border-color: rgba(0, 240, 255, 0.45);
+}
+
+.action-badge.purple {
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(168, 85, 247, 0.52);
+}
+
+.action-badge.magenta {
+  color: var(--magenta);
+  background: rgba(255, 46, 147, 0.14);
+  border-color: rgba(255, 46, 147, 0.45);
+}
+
+.action-badge.emerald {
+  color: var(--emerald);
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+.action-badge.amber {
+  color: var(--amber);
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.sensitivity-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sens-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+#sensitivity-slider {
+  flex: 1;
+  touch-action: pan-x;
+  accent-color: var(--cyan);
+  height: 24px;
+  cursor: pointer;
+}
+
+.sens-value {
+  min-width: 38px;
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cyan);
+}
+
+/* Main Trackpad / 3D Mouse Stage */
+#trackpad-area {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  padding: 12px 16px 24px;
+}
+
+#ambient-glow {
+  position: absolute;
+  width: 320px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(0, 240, 255, 0) 70%);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+  opacity: 0.6;
+}
+
+#trackpad-area.moving #ambient-glow {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+#mouse-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 295px;
+  max-height: calc(100% - 46px);
+  aspect-ratio: 280 / 440;
+  perspective: 920px;
+  perspective-origin: 50% 44%;
+}
+
+#mouse-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(15deg) rotateY(-5deg);
+  will-change: transform;
+}
+
+.mouse-layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.layer-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hit-shape {
+  pointer-events: auto;
+}
+
+.interactive-part {
+  cursor: pointer;
+}
+
+/* Z-depth stacking for realistic 3D isometric layers */
+.layer-shadow {
+  transform: translate3d(8px, 18px, -28px);
+  filter: blur(10px);
+}
+
+.layer-chassis {
+  transform: translateZ(-12px);
+  filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.72));
+}
+
+.layer-body {
+  transform: translateZ(0px);
+}
+
+.layer-button {
+  transform: translateZ(13px);
+  transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), filter 0.12s ease;
+  filter: drop-shadow(0 7px 7px rgba(0, 0, 0, 0.58));
+}
+
+.layer-wheel {
+  transform: translateZ(18px);
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.65));
+}
+
+.svg-btn-label {
+  fill: #64748b;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  transition: fill 0.12s ease;
+}
+
+.svg-hint-text {
+  fill: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  pointer-events: none;
+  transition: fill 0.15s ease;
+}
+
+/* Interactive 3D Glow & Button Depression States */
+#mouse-outline {
+  transition: stroke 0.16s ease, filter 0.16s ease;
+}
+
+#mouse-3d.body-active #mouse-outline {
+  stroke: var(--blue);
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.65));
+}
+
+#mouse-3d.body-active .svg-hint-text {
+  fill: #7dd3fc;
+}
+
+#mouse-3d.body-active #body-led {
+  fill: var(--cyan);
+  opacity: 0.95;
+  filter: drop-shadow(0 0 8px var(--cyan));
+}
+
+#mouse-3d.drag-active #mouse-outline {
+  stroke: var(--amber);
+  filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.85));
+}
+
+#mouse-3d.drag-active #mouse-body-surface {
+  stroke: var(--amber);
+}
+
+#mouse-3d.drag-active #body-led {
+  fill: var(--amber);
+  opacity: 1;
+  filter: drop-shadow(0 0 10px var(--amber));
+}
+
+/* Left Button: Physical 3D depression + Cyan neon glow */
+#btn-left .btn-shape {
+  transition: fill 0.1s ease, stroke 0.1s ease;
+}
+
+#btn-left.active {
+  transform: translateZ(3px);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 16px rgba(0, 240, 255, 0.85));
+}
+
+#btn-left.active .btn-shape {
+  fill: rgba(0, 240, 255, 0.28);
+  stroke: var(--cyan);
+}
+
+#btn-left.active .svg-btn-label {
+  fill: #e0faff;
+}
+
+/* Right Button: Physical 3D depression + Magenta/Pink neon glow */
+#btn-right .btn-shape {
+  transition: fill 0.1s ease, stroke 0.1s ease;
+}
+
+#btn-right.active {
+  transform: translateZ(3px);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 16px rgba(255, 46, 147, 0.85));
+}
+
+#btn-right.active .btn-shape {
+  fill: rgba(255, 46, 147, 0.28);
+  stroke: var(--magenta);
+}
+
+#btn-right.active .svg-btn-label {
+  fill: #ffe4f2;
+}
+
+/* Scroll Wheel: Emerald glow & directional arrows */
+#scroll-wheel-body {
+  transition: stroke 0.14s ease, fill 0.14s ease, filter 0.14s ease;
+}
+
+#scroll-wheel.active #scroll-wheel-body {
+  fill: rgba(16, 185, 129, 0.38);
+  stroke: var(--emerald);
+  filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.95));
+}
+
+#scroll-wheel.active #scroll-wheel-ticks {
+  stroke: #a7f3d0;
+}
+
+.scroll-arrow {
+  fill: #334155;
+  opacity: 0.38;
+  transition: fill 0.1s ease, opacity 0.1s ease, filter 0.1s ease;
+  pointer-events: none;
+}
+
+.scroll-arrow.active {
+  fill: #34d399;
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.95));
+}
+
+/* Bottom Gesture Hints */
+#gesture-hints {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+@media (max-height: 580px) {
+  #gesture-hints {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   3D Interactive Mechanical Keyboard View
+   ========================================================================== */
+#keyboard-area {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 8px 14px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+#kb-ambient-glow {
+  position: absolute;
+  width: 92%;
+  max-width: 680px;
+  height: 320px;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 240, 255, 0.13) 0%,
+    rgba(168, 85, 247, 0.12) 42%,
+    rgba(7, 11, 20, 0) 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Native Phone Keyboard Input Fallback */
+.native-input-bar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+#native-text-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(7, 11, 20, 0.92);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: manipulation;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+#native-text-input::placeholder {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+#native-text-input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.18);
+}
+
+.native-btn {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(155deg, #253452, #152036);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.native-btn-accent {
+  padding: 0 13px;
+  font-size: 0.96rem;
+  border-color: rgba(168, 85, 247, 0.45);
+  background: linear-gradient(155deg, rgba(0, 240, 255, 0.22), rgba(168, 85, 247, 0.28));
+  color: #f8fafc;
+}
+
+.native-btn:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+/* 3D Keyboard Stage & Chassis */
+#keyboard-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 780px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 960px;
+  perspective-origin: 50% 42%;
+}
+
+#keyboard-deck {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 8px 14px;
+  border-radius: 18px;
+  background: linear-gradient(168deg, #1b263d 0%, #0e1526 52%, #070b14 100%);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow:
+    0 11px 0 #04070e,
+    0 20px 36px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(0, 240, 255, 0.1),
+    inset 0 1px 0 rgba(226, 232, 240, 0.18);
+  transform-style: preserve-3d;
+  transform: rotateX(8deg);
+  touch-action: none;
+}
+
+.kb-row {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+
+.kb-row-util {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.kb-row-num {
+  grid-template-columns: repeat(12, minmax(0, 1fr)) minmax(0, 1.45fr);
+}
+
+.kb-row-alpha1 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.kb-row-alpha2 {
+  grid-template-columns: repeat(11, minmax(0, 1fr)) minmax(0, 1.55fr);
+}
+
+.kb-row-alpha3 {
+  grid-template-columns: minmax(0, 1.45fr) repeat(11, minmax(0, 1fr));
+}
+
+.kb-row-bottom {
+  grid-template-columns:
+    minmax(0, 1.25fr)
+    minmax(0, 1.05fr)
+    minmax(0, 1.05fr)
+    minmax(0, 3.2fr)
+    minmax(0, 0.9fr)
+    minmax(0, 3.1fr);
+}
+
+.arrow-cluster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  transform-style: preserve-3d;
+}
+
+.arrow-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Individual 3D Mechanical Keycap */
+.keycap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: clamp(38px, 7dvh, 52px);
+  padding: 2px 1px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: linear-gradient(158deg, #2b3854 0%, #172136 58%, #0d1424 100%);
+  color: #e2e8f0;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: none;
+  transform-style: preserve-3d;
+  transform: translateZ(7px);
+  box-shadow:
+    0 5px 0 #060913,
+    0 7px 9px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(203, 213, 225, 0.24);
+  transition:
+    transform 0.065s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.065s ease,
+    border-color 0.08s ease,
+    background 0.08s ease;
+}
+
+.key-util,
+.key-nav,
+.key-media {
+  height: clamp(30px, 5dvh, 40px);
+  background: linear-gradient(158deg, #243049 0%, #131c2e 60%, #0a101d 100%);
+}
+
+.key-media {
+  border-color: rgba(56, 189, 248, 0.24);
+}
+
+.key-action {
+  background: linear-gradient(158deg, #2f3b5b 0%, #19243b 60%, #0f172a 100%);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+.key-mod {
+  background: linear-gradient(158deg, #27294b 0%, #161830 62%, #0c0e1d 100%);
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+.key-arrow-half {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
+  border-radius: 5px;
+  box-shadow:
+    0 3px 0 #060913,
+    0 5px 6px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(203, 213, 225, 0.22);
+}
+
+.key-main {
+  font-size: clamp(0.72rem, 2.7vw, 0.92rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.key-util .key-main,
+.key-nav .key-main,
+.key-media .key-main,
+.key-mod .key-main {
+  font-size: clamp(0.6rem, 2.2vw, 0.76rem);
+  letter-spacing: 0.02em;
+}
+
+.key-space .key-main {
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.key-arrow-half .key-main {
+  font-size: 0.62rem;
+}
+
+.key-sub {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: clamp(0.5rem, 1.7vw, 0.62rem);
+  font-weight: 600;
+  color: #64748b;
+  line-height: 1;
+  pointer-events: none;
+  transition: color 0.12s ease;
+}
+
+.mod-led {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.28);
+  pointer-events: none;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+/* Shift active visual legend swap */
+#keyboard-deck.shift-active .key-alpha .key-main {
+  text-transform: uppercase;
+  color: #e0faff;
+}
+
+#keyboard-deck.shift-active .keycap[data-shift] .key-sub {
+  color: var(--cyan);
+}
+
+/* Physical 3D Key Depression + Neon Cyan/Purple Glow */
+.keycap.pressed {
+  transform: translateZ(1px) translateY(3px);
+  border-color: var(--cyan);
+  background: linear-gradient(
+    155deg,
+    rgba(0, 240, 255, 0.28) 0%,
+    rgba(168, 85, 247, 0.25) 60%,
+    #101729 100%
+  );
+  color: #ffffff;
+  box-shadow:
+    0 1px 0 #060913,
+    0 2px 4px rgba(0, 0, 0, 0.86),
+    0 0 14px rgba(0, 240, 255, 0.78),
+    0 0 24px rgba(168, 85, 247, 0.55);
+}
+
+.keycap.key-arrow-half.pressed {
+  transform: translateZ(1px) translateY(2px);
+}
+
+/* Sticky Modifier Latched Highlight */
+.keycap.sticky-active {
+  transform: translateZ(3px) translateY(1.5px);
+  border-color: var(--purple);
+  background: linear-gradient(
+    155deg,
+    rgba(168, 85, 247, 0.34) 0%,
+    rgba(0, 240, 255, 0.2) 65%,
+    #141531 100%
+  );
+  color: #f3e8ff;
+  box-shadow:
+    0 2px 0 #060913,
+    0 3px 6px rgba(0, 0, 0, 0.8),
+    0 0 14px rgba(168, 85, 247, 0.85),
+    0 0 20px rgba(0, 240, 255, 0.42),
+    inset 0 1px 0 rgba(233, 213, 255, 0.42);
+}
+
+.keycap.sticky-active .mod-led {
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan), 0 0 12px var(--purple);
+}
+
+/* Compact landscape mobile tuning */
+@media (max-height: 480px) {
+  #status-bar {
+    padding: 7px 12px;
+    gap: 6px;
+  }
+
+  #keyboard-area {
+    padding: 6px 8px 8px;
+    gap: 6px;
+  }
+
+  .native-input-bar {
+    padding: 4px 6px;
+  }
+
+  #native-text-input,
+  .native-btn {
+    height: 30px;
+  }
+
+  #keyboard-deck {
+    gap: 4px;
+    padding: 7px 7px 10px;
+    transform: rotateX(5deg);
+  }
+
+  .keycap {
+    height: clamp(28px, 10.5dvh, 38px);
+  }
+
+  .key-util,
+  .key-nav,
+  .key-media {
+    height: clamp(24px, 8.5dvh, 32px);
+  }
+}

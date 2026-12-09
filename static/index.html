@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Wireless Mouse &amp; Keyboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app" class="mode-mouse">
+    <!-- Top Status Bar -->
+    <header id="status-bar">
+      <div class="status-row">
+        <button
+          type="button"
+          class="conn-pill"
+          id="conn-pill"
+          aria-live="polite"
+          title="Tap to connect or disconnect"
+        >
+          <span class="conn-dot disconnected" id="conn-dot"></span>
+          <span id="conn-label">Disconnected</span>
+        </button>
+
+        <div class="mode-switcher" id="mode-switcher" role="tablist" aria-label="Controller mode">
+          <button
+            type="button"
+            class="mode-btn active"
+            id="mode-mouse-btn"
+            data-mode="mouse"
+            role="tab"
+            aria-selected="true"
+          >
+            Mouse
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            id="mode-keyboard-btn"
+            data-mode="keyboard"
+            role="tab"
+            aria-selected="false"
+          >
+            Keyboard
+          </button>
+        </div>
+
+        <div class="action-badge" id="action-badge">Ready</div>
+      </div>
+
+      <div class="sensitivity-row">
+        <label for="sensitivity-slider" class="sens-label">Sensitivity</label>
+        <input
+          id="sensitivity-slider"
+          type="range"
+          min="0.5"
+          max="3.5"
+          step="0.1"
+          value="1.5"
+          aria-label="Cursor sensitivity"
+        />
+        <span id="sensitivity-value" class="sens-value">1.5x</span>
+      </div>
+    </header>
+
+    <!-- Full-screen Touch Surface & Interactive 3D Perspective Mouse -->
+    <main id="trackpad-area" aria-label="Wireless mouse touch surface">
+      <div id="ambient-glow" aria-hidden="true"></div>
+
+      <div id="mouse-stage">
+        <div id="mouse-3d" role="img" aria-label="Interactive 3D wireless mouse">
+          <!-- Layer 0: Deep 3D Contact & Ambient Floor Shadow -->
+          <div class="mouse-layer layer-shadow" aria-hidden="true">
+            <svg viewBox="0 0 280 440" xmlns="http://www.w3.org/2000/svg" class="layer-svg">
+              <defs>
+                <radialGradient id="floorShadowGrad" cx="50%" cy="52%" r="52%">
+                  <stop offset="0%" stop-color="#000000" stop-opacity="0.88" />
+                  <stop offset="68%" stop-color="#020617" stop-opacity="0.58" />
+                  <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="144" cy="242" rx="118" ry="204" fill="url(#floorShadowGrad)" />
+            </svg>
+          </div>
+
+          <!-- Layer 1: Extruded 3D Lower Chassis Wall & Metallic Rim -->
+          <div class="mouse-layer layer-chassis" aria-hidden="true">
+            <svg viewBox="0 0 280 440" xmlns="http://www.w3.org/2000/svg" class="layer-svg">
+              <defs>
+                <linearGradient id="chassisWallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="45%" stop-color="#0f172a" />
+                  <stop offset="100%" stop-color="#020617" />
+                </linearGradient>
+                <linearGradient id="rimHighlightGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                  <stop offset="0%" stop-color="#64748b" stop-opacity="0.7" />
+                  <stop offset="50%" stop-color="#1e293b" stop-opacity="0.3" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.35" />
+                </linearGradient>
+              </defs>
+              <path
+                id="mouse-outline"
+                d="M 140 20
+                   C 208 20, 246 66, 248 148
+                   L 250 282
+                   C 250 374, 204 420, 140 420
+                   C 76 420, 30 374, 30 282
+                   L 32 148
+                   C 34 66, 72 20, 140 20 Z"
+                fill="url(#chassisWallGrad)"
+                stroke="url(#rimHighlightGrad)"
+                stroke-width="3"
+              />
+            </svg>
+          </div>
+
+          <!-- Layer 2: Contoured 3D Mouse Body / Palm Trackpad -->
+          <div id="mouse-body" class="mouse-layer layer-body interactive-part">
+            <svg viewBox="0 0 280 440" xmlns="http://www.w3.org/2000/svg" class="layer-svg">
+              <defs>
+                <linearGradient id="bodyShellGrad" x1="18%" y1="0%" x2="88%" y2="100%">
+                  <stop offset="0%" stop-color="#2b3854" />
+                  <stop offset="32%" stop-color="#172136" />
+                  <stop offset="72%" stop-color="#0d1424" />
+                  <stop offset="100%" stop-color="#070b14" />
+                </linearGradient>
+                <radialGradient id="bodySpecular" cx="38%" cy="32%" r="58%">
+                  <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.22" />
+                  <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="bodyBevelStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#64748b" stop-opacity="0.8" />
+                  <stop offset="50%" stop-color="#273449" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9" />
+                </linearGradient>
+              </defs>
+
+              <!-- Full base deck under buttons -->
+              <path
+                class="hit-shape"
+                d="M 140 23
+                   C 205 23, 243 68, 245 148
+                   L 247 282
+                   C 247 371, 202 417, 140 417
+                   C 78 417, 33 371, 33 282
+                   L 35 148
+                   C 37 68, 75 23, 140 23 Z"
+                fill="#0a101d"
+              />
+
+              <!-- Contoured Palm Rest Surface -->
+              <path
+                id="mouse-body-surface"
+                class="hit-shape"
+                d="M 35 180
+                   Q 140 194, 245 180
+                   L 246 282
+                   C 246 370, 202 414, 140 414
+                   C 78 414, 34 370, 34 282 Z"
+                fill="url(#bodyShellGrad)"
+                stroke="url(#bodyBevelStroke)"
+                stroke-width="2"
+              />
+
+              <!-- Specular Dome Sheen -->
+              <path
+                d="M 42 188
+                   Q 140 202, 238 188
+                   L 239 276
+                   C 239 354, 198 398, 140 398
+                   C 82 398, 41 354, 41 276 Z"
+                fill="url(#bodySpecular)"
+                pointer-events="none"
+              />
+
+              <!-- Subtle 3D Contour Ribs & Spine LED -->
+              <path
+                d="M 92 278 Q 140 290 188 278 M 104 298 Q 140 308 176 298 M 118 318 Q 140 325 162 318"
+                fill="none"
+                stroke="#334155"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                opacity="0.72"
+                pointer-events="none"
+              />
+              <rect x="137" y="348" width="6" height="28" rx="3" fill="#38bdf8" opacity="0.4" id="body-led" pointer-events="none" />
+              <text x="140" y="242" text-anchor="middle" class="svg-hint-text">TRACKPAD</text>
+            </svg>
+          </div>
+
+          <!-- Layer 3A: Elevated 3D Left Click Paddle (depresses on Z-axis) -->
+          <div id="btn-left" class="mouse-layer layer-button interactive-part">
+            <svg viewBox="0 0 280 440" xmlns="http://www.w3.org/2000/svg" class="layer-svg">
+              <defs>
+                <linearGradient id="btnLeftGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+                  <stop offset="0%" stop-color="#344463" />
+                  <stop offset="45%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#111827" />
+                </linearGradient>
+                <linearGradient id="btnLeftHighlight" x1="0%" y1="0%" x2="100%" y2="85%">
+                  <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.45" />
+                  <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0.65" />
+                </linearGradient>
+              </defs>
+              <!-- Bevel shadow lip underneath button -->
+              <path
+                class="btn-lip"
+                d="M 134 31
+                   C 75 33, 38 77, 36 153
+                   L 35 178
+                   L 114 178
+                   L 114 152
+                   C 114 132, 120 117, 134 113
+                   Z"
+                fill="#050811"
+                opacity="0.85"
+                pointer-events="none"
+              />
+              <!-- Main 3D Left Button Paddle -->
+              <path
+                class="btn-shape hit-shape"
+                d="M 134 26
+                   C 75 28, 38 72, 36 148
+                   L 35 173
+                   L 114 173
+                   L 114 147
+                   C 114 127, 120 112, 134 108
+                   Z"
+                fill="url(#btnLeftGrad)"
+                stroke="url(#btnLeftHighlight)"
+                stroke-width="2"
+              />
+              <!-- Top Specular Edge -->
+              <path
+                d="M 129 31 C 78 33, 45 72, 41 138"
+                fill="none"
+                stroke="#94a3b8"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                opacity="0.45"
+                pointer-events="none"
+              />
+              <text x="76" y="114" text-anchor="middle" class="svg-btn-label">L</text>
+            </svg>
+          </div>
+
+          <!-- Layer 3B: Elevated 3D Right Click Paddle (depresses on Z-axis) -->
+          <div id="btn-right" class="mouse-layer layer-button interactive-part">
+            <svg viewBox="0 0 280 440" xmlns="http://www.w3.org/2000/svg" class="layer-svg">
+              <defs>
+                <linearGradient id="btnRightGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+                  <stop offset="0%" stop-color="#2d3b57" />
+                  <stop offset="50%" stop-color="#1a2436" />
+                  <stop offset="100%" stop-color="#0e1523" />
+                </linearGradient>
+                <linearGradient id="btnRightHighlight" x1="0%" y1="0%" x2="100%" y2="85%">
+                  <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.38" />
+                  <stop offset="55%" stop-color="#334155" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0.7" />
+                </linearGradient>
+              </defs>
+              <!-- Bevel shadow lip underneath button -->
+              <path
+                class="btn-lip"
+                d="M 146 31
+                   C 205 33, 242 77, 244 153
+                   L 245 178
+                   L 166 178
+                   L 166 152
+                   C 166 132, 160 117, 146 113
+                   Z"
+                fill="#050811"
+                opacity="0.85"
+                pointer-events="none"
+              />
+              <!-- Main 3D Right Button Paddle -->
+              <path
+                class="btn-shape hit-shape"
+                d="M 146 26
+                   C 205 28, 242 72, 244 148
+                   L 245 173
+                   L 166 173
+                   L 166 147
+                   C 166 127, 160 112, 146 108
+                   Z"
+                fill="url(#btnRightGrad)"
+                stroke="url(#btnRightHighlight)"
+                stroke-width="2"
+              />
+              <!-- Top Specular Edge -->
+              <path
+                d="M 151 31 C 202 33, 235 72, 239 138"
+                fill="none"
+                stroke="#94a3b8"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                opacity="0.38"
+                pointer-events="none"
+              />
+              <text x="204" y="114" text-anchor="middle" class="svg-btn-label">R</text>
+            </svg>
+          </div>
+
+          <!-- Layer 4: Scroll Wheel Cradle, Textured 3D Cylinder & Arrows -->
+          <div class="mouse-layer layer-wheel">
+            <svg viewBox="0 0 280 440" xmlns="http://www.w3.org/2000/svg" class="layer-svg">
+              <defs>
+                <linearGradient id="cradleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#04070e" />
+                  <stop offset="100%" stop-color="#141d2e" />
+                </linearGradient>
+                <linearGradient id="wheelCylGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0f172a" />
+                  <stop offset="28%" stop-color="#334155" />
+                  <stop offset="50%" stop-color="#64748b" />
+                  <stop offset="72%" stop-color="#334155" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <linearGradient id="wheelVSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#020617" stop-opacity="0.7" />
+                  <stop offset="38%" stop-color="#e2e8f0" stop-opacity="0.22" />
+                  <stop offset="65%" stop-color="#0f172a" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#020617" stop-opacity="0.82" />
+                </linearGradient>
+              </defs>
+
+              <!-- Recessed Scroll Well -->
+              <rect
+                x="118"
+                y="62"
+                width="44"
+                height="112"
+                rx="22"
+                fill="url(#cradleGrad)"
+                stroke="#334155"
+                stroke-width="1.5"
+                pointer-events="none"
+              />
+
+              <!-- Directional Scroll Arrows -->
+              <path
+                id="arrow-up"
+                class="scroll-arrow"
+                d="M 140 70 L 131 82 L 149 82 Z"
+              />
+              <path
+                id="arrow-down"
+                class="scroll-arrow"
+                d="M 140 166 L 131 154 L 149 154 Z"
+              />
+
+              <!-- Interactive 3D Textured Scroll Wheel -->
+              <g id="scroll-wheel" class="interactive-part">
+                <rect
+                  class="hit-shape"
+                  x="112"
+                  y="68"
+                  width="56"
+                  height="100"
+                  rx="20"
+                  fill="transparent"
+                />
+                <rect
+                  id="scroll-wheel-body"
+                  class="hit-shape"
+                  x="126"
+                  y="88"
+                  width="28"
+                  height="60"
+                  rx="14"
+                  fill="url(#wheelCylGrad)"
+                  stroke="#64748b"
+                  stroke-width="1.5"
+                />
+                <rect
+                  x="126"
+                  y="88"
+                  width="28"
+                  height="60"
+                  rx="14"
+                  fill="url(#wheelVSheen)"
+                  pointer-events="none"
+                />
+                <g id="scroll-wheel-ticks" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" pointer-events="none">
+                  <line x1="132" y1="100" x2="148" y2="100" />
+                  <line x1="131" y1="109" x2="149" y2="109" />
+                  <line x1="131" y1="118" x2="149" y2="118" />
+                  <line x1="131" y1="127" x2="149" y2="127" />
+                  <line x1="132" y1="136" x2="148" y2="136" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <footer id="gesture-hints" aria-hidden="true">
+        <span>1-finger drag: Move</span>
+        <span>Tap: Click</span>
+        <span>Hold+drag: Drag</span>
+        <span>2-finger tap: Right Click</span>
+        <span>2-finger swipe: Scroll</span>
+      </footer>
+    </main>
+
+    <!-- 3D Mechanical Wireless Keyboard View -->
+    <section id="keyboard-area" aria-label="Wireless 3D mechanical keyboard" hidden>
+      <div id="kb-ambient-glow" aria-hidden="true"></div>
+
+      <!-- Native Phone Keyboard / Voice Dictation Fallback Bar -->
+      <form id="native-input-form" class="native-input-bar" autocomplete="off">
+        <input
+          type="text"
+          id="native-text-input"
+          placeholder="Native Phone Keyboard (type or voice)..."
+          aria-label="Native phone keyboard text input"
+          autocomplete="off"
+          autocorrect="on"
+          autocapitalize="sentences"
+          enterkeyhint="send"
+        />
+        <button type="button" id="native-send-btn" class="native-btn" title="Send text to PC">
+          Send
+        </button>
+        <button type="submit" id="native-enter-btn" class="native-btn native-btn-accent" title="Send text and press Enter">
+          ↵
+        </button>
+      </form>
+
+      <div id="keyboard-stage">
+        <div id="keyboard-deck" role="group" aria-label="3D mechanical keyboard">
+          <!-- Row 0: System, Navigation & Media Cluster -->
+          <div class="kb-row kb-row-util">
+            <button type="button" class="keycap key-util" data-special="ESC" data-label="Esc">
+              <span class="key-main">Esc</span>
+            </button>
+            <button type="button" class="keycap key-util" data-special="TAB" data-label="Tab">
+              <span class="key-main">Tab</span>
+            </button>
+            <button type="button" class="keycap key-nav" data-special="HOME" data-label="Home">
+              <span class="key-main">Home</span>
+            </button>
+            <button type="button" class="keycap key-nav" data-special="END" data-label="End">
+              <span class="key-main">End</span>
+            </button>
+            <button type="button" class="keycap key-util" data-special="DELETE" data-label="Del">
+              <span class="key-main">Del</span>
+            </button>
+            <button type="button" class="keycap key-media" data-special="MUTE" data-label="Mute" aria-label="Mute">
+              <span class="key-main">Mute</span>
+            </button>
+            <button type="button" class="keycap key-media" data-special="VOL_DOWN" data-label="Vol-" aria-label="Volume Down">
+              <span class="key-main">Vol-</span>
+            </button>
+            <button type="button" class="keycap key-media" data-special="VOL_UP" data-label="Vol+" aria-label="Volume Up">
+              <span class="key-main">Vol+</span>
+            </button>
+          </div>
+
+          <!-- Row 1: Number Row & Backspace -->
+          <div class="kb-row kb-row-num">
+            <button type="button" class="keycap" data-char="1" data-shift="!" data-combo="1">
+              <span class="key-sub">!</span><span class="key-main">1</span>
+            </button>
+            <button type="button" class="keycap" data-char="2" data-shift="@" data-combo="2">
+              <span class="key-sub">@</span><span class="key-main">2</span>
+            </button>
+            <button type="button" class="keycap" data-char="3" data-shift="#" data-combo="3">
+              <span class="key-sub">#</span><span class="key-main">3</span>
+            </button>
+            <button type="button" class="keycap" data-char="4" data-shift="$" data-combo="4">
+              <span class="key-sub">$</span><span class="key-main">4</span>
+            </button>
+            <button type="button" class="keycap" data-char="5" data-shift="%" data-combo="5">
+              <span class="key-sub">%</span><span class="key-main">5</span>
+            </button>
+            <button type="button" class="keycap" data-char="6" data-shift="^" data-combo="6">
+              <span class="key-sub">^</span><span class="key-main">6</span>
+            </button>
+            <button type="button" class="keycap" data-char="7" data-shift="&amp;" data-combo="7">
+              <span class="key-sub">&amp;</span><span class="key-main">7</span>
+            </button>
+            <button type="button" class="keycap" data-char="8" data-shift="*" data-combo="8">
+              <span class="key-sub">*</span><span class="key-main">8</span>
+            </button>
+            <button type="button" class="keycap" data-char="9" data-shift="(" data-combo="9">
+              <span class="key-sub">(</span><span class="key-main">9</span>
+            </button>
+            <button type="button" class="keycap" data-char="0" data-shift=")" data-combo="0">
+              <span class="key-sub">)</span><span class="key-main">0</span>
+            </button>
+            <button type="button" class="keycap" data-char="-" data-shift="_" data-combo="-">
+              <span class="key-sub">_</span><span class="key-main">-</span>
+            </button>
+            <button type="button" class="keycap" data-char="=" data-shift="+" data-combo="=">
+              <span class="key-sub">+</span><span class="key-main">=</span>
+            </button>
+            <button type="button" class="keycap key-action key-wide-bksp" data-special="BACKSPACE" data-label="Backspace" aria-label="Backspace">
+              <span class="key-main">⌫</span>
+            </button>
+          </div>
+
+          <!-- Row 2: QWERTY + Brackets -->
+          <div class="kb-row kb-row-alpha1">
+            <button type="button" class="keycap key-alpha" data-char="q" data-shift="Q" data-combo="q"><span class="key-main">q</span></button>
+            <button type="button" class="keycap key-alpha" data-char="w" data-shift="W" data-combo="w"><span class="key-main">w</span></button>
+            <button type="button" class="keycap key-alpha" data-char="e" data-shift="E" data-combo="e"><span class="key-main">e</span></button>
+            <button type="button" class="keycap key-alpha" data-char="r" data-shift="R" data-combo="r"><span class="key-main">r</span></button>
+            <button type="button" class="keycap key-alpha" data-char="t" data-shift="T" data-combo="t"><span class="key-main">t</span></button>
+            <button type="button" class="keycap key-alpha" data-char="y" data-shift="Y" data-combo="y"><span class="key-main">y</span></button>
+            <button type="button" class="keycap key-alpha" data-char="u" data-shift="U" data-combo="u"><span class="key-main">u</span></button>
+            <button type="button" class="keycap key-alpha" data-char="i" data-shift="I" data-combo="i"><span class="key-main">i</span></button>
+            <button type="button" class="keycap key-alpha" data-char="o" data-shift="O" data-combo="o"><span class="key-main">o</span></button>
+            <button type="button" class="keycap key-alpha" data-char="p" data-shift="P" data-combo="p"><span class="key-main">p</span></button>
+            <button type="button" class="keycap" data-char="[" data-shift="{" data-combo="[">
+              <span class="key-sub">{</span><span class="key-main">[</span>
+            </button>
+            <button type="button" class="keycap" data-char="]" data-shift="}" data-combo="]">
+              <span class="key-sub">}</span><span class="key-main">]</span>
+            </button>
+          </div>
+
+          <!-- Row 3: Home Row + Punctuation + Enter -->
+          <div class="kb-row kb-row-alpha2">
+            <button type="button" class="keycap key-alpha" data-char="a" data-shift="A" data-combo="a"><span class="key-main">a</span></button>
+            <button type="button" class="keycap key-alpha" data-char="s" data-shift="S" data-combo="s"><span class="key-main">s</span></button>
+            <button type="button" class="keycap key-alpha" data-char="d" data-shift="D" data-combo="d"><span class="key-main">d</span></button>
+            <button type="button" class="keycap key-alpha" data-char="f" data-shift="F" data-combo="f"><span class="key-main">f</span></button>
+            <button type="button" class="keycap key-alpha" data-char="g" data-shift="G" data-combo="g"><span class="key-main">g</span></button>
+            <button type="button" class="keycap key-alpha" data-char="h" data-shift="H" data-combo="h"><span class="key-main">h</span></button>
+            <button type="button" class="keycap key-alpha" data-char="j" data-shift="J" data-combo="j"><span class="key-main">j</span></button>
+            <button type="button" class="keycap key-alpha" data-char="k" data-shift="K" data-combo="k"><span class="key-main">k</span></button>
+            <button type="button" class="keycap key-alpha" data-char="l" data-shift="L" data-combo="l"><span class="key-main">l</span></button>
+            <button type="button" class="keycap" data-char=";" data-shift=":" data-combo=";">
+              <span class="key-sub">:</span><span class="key-main">;</span>
+            </button>
+            <button type="button" class="keycap" data-char="'" data-shift="&quot;" data-combo="'">
+              <span class="key-sub">&quot;</span><span class="key-main">'</span>
+            </button>
+            <button type="button" class="keycap key-action key-enter" data-special="ENTER" data-label="Enter" aria-label="Enter">
+              <span class="key-main">↵</span>
+            </button>
+          </div>
+
+          <!-- Row 4: Shift + Z-M + Punctuation -->
+          <div class="kb-row kb-row-alpha3">
+            <button type="button" class="keycap key-mod key-shift" data-mod="SHIFT" aria-pressed="false">
+              <span class="mod-led" aria-hidden="true"></span>
+              <span class="key-main">⇧</span>
+            </button>
+            <button type="button" class="keycap key-alpha" data-char="z" data-shift="Z" data-combo="z"><span class="key-main">z</span></button>
+            <button type="button" class="keycap key-alpha" data-char="x" data-shift="X" data-combo="x"><span class="key-main">x</span></button>
+            <button type="button" class="keycap key-alpha" data-char="c" data-shift="C" data-combo="c"><span class="key-main">c</span></button>
+            <button type="button" class="keycap key-alpha" data-char="v" data-shift="V" data-combo="v"><span class="key-main">v</span></button>
+            <button type="button" class="keycap key-alpha" data-char="b" data-shift="B" data-combo="b"><span class="key-main">b</span></button>
+            <button type="button" class="keycap key-alpha" data-char="n" data-shift="N" data-combo="n"><span class="key-main">n</span></button>
+            <button type="button" class="keycap key-alpha" data-char="m" data-shift="M" data-combo="m"><span class="key-main">m</span></button>
+            <button type="button" class="keycap" data-char="," data-shift="&lt;" data-combo=",">
+              <span class="key-sub">&lt;</span><span class="key-main">,</span>
+            </button>
+            <button type="button" class="keycap" data-char="." data-shift="&gt;" data-combo=".">
+              <span class="key-sub">&gt;</span><span class="key-main">.</span>
+            </button>
+            <button type="button" class="keycap" data-char="/" data-shift="?" data-combo="/">
+              <span class="key-sub">?</span><span class="key-main">/</span>
+            </button>
+            <button type="button" class="keycap" data-char="\" data-shift="|" data-combo="\">
+              <span class="key-sub">|</span><span class="key-main">\</span>
+            </button>
+          </div>
+
+          <!-- Row 5: Modifiers, Spacebar, Backtick & Arrow Cluster -->
+          <div class="kb-row kb-row-bottom">
+            <button type="button" class="keycap key-mod" data-mod="CTRL" aria-pressed="false">
+              <span class="mod-led" aria-hidden="true"></span>
+              <span class="key-main">Ctrl</span>
+            </button>
+            <button type="button" class="keycap key-mod" data-mod="WIN" aria-pressed="false">
+              <span class="mod-led" aria-hidden="true"></span>
+              <span class="key-main">Win</span>
+            </button>
+            <button type="button" class="keycap key-mod" data-mod="ALT" aria-pressed="false">
+              <span class="mod-led" aria-hidden="true"></span>
+              <span class="key-main">Alt</span>
+            </button>
+            <button type="button" class="keycap key-space" data-char=" " data-special="SPACE" data-label="Space">
+              <span class="key-main">SPACE</span>
+            </button>
+            <button type="button" class="keycap" data-char="`" data-shift="~" data-combo="`">
+              <span class="key-sub">~</span><span class="key-main">`</span>
+            </button>
+            <div class="arrow-cluster" aria-label="Arrow keys">
+              <button type="button" class="keycap key-arrow" data-special="LEFT" data-label="Left" aria-label="Left arrow">
+                <span class="key-main">◀</span>
+              </button>
+              <div class="arrow-stack">
+                <button type="button" class="keycap key-arrow key-arrow-half" data-special="UP" data-label="Up" aria-label="Up arrow">
+                  <span class="key-main">▲</span>
+                </button>
+                <button type="button" class="keycap key-arrow key-arrow-half" data-special="DOWN" data-label="Down" aria-label="Down arrow">
+                  <span class="key-main">▼</span>
+                </button>
+              </div>
+              <button type="button" class="keycap key-arrow" data-special="RIGHT" data-label="Right" aria-label="Right arrow">
+                <span class="key-main">▶</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
